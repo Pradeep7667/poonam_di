@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND PARTICLES
+    ====================================================== -->
+
+    <canvas id="particle-canvas"></canvas>
+
+
+    <!-- =====================================================
+         PAGE 0 : DOB VERIFICATION
+    ====================================================== -->
+
+    <div class="page active" id="page-0">
+
+        <div class="dob-card">
+
+            <div class="dob-icon">
+                🔐
+            </div>
+
+            <div class="verify-label">
+                PRIVATE ACCESS
+            </div>
+
+            <h1>
+                Birthday Verification
+            </h1>
+
+            <p>
+                Before entering the surprise,
+                verify your date of birth.
+            </p>
+
+
+            <!-- DOB INPUT -->
+
+            <div class="dob-input-wrapper">
+
+                <label for="dobInput">
+                    Enter your Date of Birth
+                </label>
+
+                <input
+                    type="date"
+                    id="dobInput"
+                >
+
+            </div>
+
+
+            <!-- VERIFY BUTTON -->
+
+            <button
+                class="verify-btn"
+                id="verifyBtn"
+                onclick="verifyDOB()"
+                disabled
+            >
+                Verify & Continue →
+            </button>
+
+
+            <!-- ERROR / SUCCESS MESSAGE -->
+
+            <p
+                id="dobMessage"
+                class="dob-message">
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         BIRTHDAY SONG
+    ====================================================== -->
+
+    <audio id="birthdaySong" preload="auto">
+
+        <source
+            src="birthday.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- =====================================================
+         FAVOURITE SONG
+    ====================================================== -->
+
+    <audio id="favoriteSong" preload="auto">
+
+        <source
+            src="fav.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- =====================================================
+         PAGE 1 : SECRET BIRTHDAY MESSAGE
+    ====================================================== -->
+
+    <div class="page" id="page-1">
+
+        <div class="birthday-intro">
+
+            <div class="secret-label">
+                ✦ PRIVATE BIRTHDAY TRANSMISSION ✦
+            </div>
+
+
+            <div class="birthday-card">
+
+                <div class="card-glow"></div>
+
+
+                <!-- Lock -->
+
+                <div
+                    class="lock-icon"
+                    id="lockIcon">
+
+                    🔐
+
+                </div>
+
+
+                <!-- Decorative Stars -->
+
+                <div class="mini-stars">
+
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+
+                </div>
+
+
+                <!-- Heading -->
+
+                <h1>
+
+                    Someone Special
+                    <br>
+
+                    Left You A Message
+
+                </h1>
+
+
+                <!-- Description -->
+
+                <p>
+
+                    A little surprise
+                    is waiting inside...
+
+                </p>
+
+
+                <!-- Unlock Button -->
+
+                <button
+                    class="unlock-btn"
+                    onclick="nextPage(2)"
+                >
+
+                    <span class="btn-icon">
+                        🔓
+                    </span>
+
+                    <span>
+                        Unlock My Surprise
+                    </span>
+
+                </button>
+
+
+                <!-- Footer -->
+
+                <div class="made-with">
+
+                    Made specially for you
+                    <span>♥</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PAGE 2 : GIFT READY
+    ====================================================== -->
+
+    <div class="page" id="page-2">
+
+        <div class="glass-card">
+
+            <div class="pulsing-orb">
+                💃
+            </div>
+
+
+            <h1>
+                Your gift is ready 💐
+            </h1>
+
+
+            <p>
+
+                A secure portal built for a
+                special girl in my life 💃,
+                drama queen Gusse ki malkin and also bestie for me .
+
+            </p>
+
+
+            <button
+                class="epic-btn"
+                onclick="nextPage(3)"
+            >
+
+                <span>
+                    Please 💛 Go Forward 🤜🤛
+                </span>
+
+                <div class="glow-effect"></div>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PAGE 3 : COUNTDOWN
+    ====================================================== -->
+
+    <div class="page" id="page-3">
+
+        <div class="countdown-display">
+
+            <span id="counter-val">
+                3
+            </span>
+
+            <div class="ripple-ring"></div>
+
+        </div>
+
+
+        <p class="sub-text">
+
+            Calibrating celebration matrix...
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         PAGE 4 : BIRTHDAY DASHBOARD
+    ====================================================== -->
+
+    <div
+        class="page celebration-page"
+        id="page-4"
+    >
+
+        <div class="dashboard-grid">
+
+
+            <!-- =================================================
+                 LEFT MEMORY COLUMN
+            ================================================== -->
+
+            <div class="memory-column left">
+
+
+                <!-- Memory 01 -->
+
+                <div
+                    class="polaroid"
+                    style="--rot: -5deg;"
+                >
+
+                    <img
+                        src="1.jpeg"
+                        alt="Memory 1"
+                    >
+
+                    <span>
+                        Memory #01
+                    </span>
+
+                </div>
+
+
+                <!-- Memory 02 -->
+
+                <div
+                    class="polaroid"
+                    style="--rot: 4deg;"
+                >
+
+                    <img
+                        src="2.jpeg"
+                        alt="Memory 2"
+                    >
+
+                    <span>
+                        Memory #02
+                    </span>
+
+                </div>
+
+
+                <!-- Memory 03 -->
+
+                <div
+                    class="polaroid"
+                    style="--rot: 2deg;"
+                >
+
+                    <img
+                        src="3.jpeg"
+                        alt="Memory 3"
+                    >
+
+                    <span>
+                        Memory #03
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CENTER CONTENT
+            ================================================== -->
+
+            <div class="core-column">
+
+
+                <!-- Badge -->
+
+                <div class="neon-badge">
+
+                    SECURE TRANSMISSION UNLOCKED
+
+                </div>
+
+
+                <!-- Birthday Heading -->
+
+                <h2 class="cinematic-title">
+
+                    Happy Birthday
+                   Poonam Di and also congratulation of your compilation of M.Sc (I will never forget your special day  ) ❤️
+
+                </h2>
+
+
+                <!-- Terminal -->
+
+                <div class="terminal-box">
+
+
+                    <!-- Terminal Header -->
+
+                    <div class="terminal-header">
+
+                        <span class="dot red"></span>
+
+                        <span class="dot yellow"></span>
+
+                        <span class="dot green"></span>
+
+                        <span class="terminal-title">
+
+                            message.log
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- Terminal Body -->
+
+                    <div class="terminal-body">
+
+                        <p id="typed-output"></p>
+
+                        <span class="cursor">
+                            _
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Favourite Song Message -->
+
+                <div
+                    class="favorite-message"
+                    id="favoriteMessage"
+                >
+
+                    ✨ Wait for your Favourite Song...(i know it's not your favourite but you like it) ❤️
+                    And something special for you after song❤️ 
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT MEMORY COLUMN
+            ================================================== -->
+
+            <div class="memory-column right">
+
+
+                <!-- Memory 04 -->
+
+                <div
+                    class="polaroid"
+                    style="--rot: 6deg;"
+                >
+
+                    <img
+                        src="4.jpeg"
+                        alt="Memory 4"
+                    >
+
+                    <span>
+                        Memory #04
+                    </span>
+
+                </div>
+
+
+                <!-- Memory 05 -->
+
+                <div
+                    class="polaroid"
+                    style="--rot: -3deg;"
+                >
+
+                    <img
+                        src="5.jpeg"
+                        alt="Memory 5"
+                    >
+
+                    <span>
+                        Memory #05
+                    </span>
+
+                </div>
+
+
+                <!-- Memory 06 -->
+
+                <div
+                    class="polaroid"
+                    style="--rot: 4deg;"
+                >
+
+                    <img
+                        src="6.jpeg"
+                        alt="Memory 6"
+                    >
+
+                    <span>
+                        Memory #06
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <div id="finalVideoSection" class="final-video-section">
+    <h1>One Last Surprise! ✨</h1>
+    <p>A special moment, just for you ❤️</p>
+
+    <video id="finalVideo" controls playsinline>
+        <source src="VIDEO.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
